@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adam｜個人網站</title>
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#121826; --muted:#8aa0b2; --text:#e6edf3; --accent:#4cc2ff; --accent-2:#8ee3a6; --ring:#264966;
+      --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    html,body{height:100%}
+    body{
+      margin:0; background:radial-gradient(1200px 600px at 80% -10%, #122236 0%, #0b0f14 50%, #0b0f14 100%);
+      color:var(--text); font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      display:flex; align-items:start; justify-content:center; padding:28px
+    }
+    .shell{width:min(1100px,100%); position:relative}
+    header{
+      display:flex; gap:18px; align-items:center; justify-content:space-between;
+      padding:20px 22px; border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow)
+    }
+    .brand{display:flex; align-items:center; gap:14px}
+    .logo{
+      width:44px; height:44px; border-radius:12px;
+      background:conic-gradient(from 220deg at 50% 50%, #4cc2ff, #8ee3a6, #4cc2ff);
+      filter:saturate(120%); border:1px solid rgba(255,255,255,.25)
+    }
+    .title{font-weight:700; letter-spacing:.3px}
+    .muted{color:var(--muted); font-size:.95rem}
+    nav{display:flex; flex-wrap:wrap; gap:8px}
+    .tab{
+      appearance:none; border:1px solid rgba(255,255,255,.12);
+      background:#0f1624; color:var(--text);
+      padding:10px 14px; border-radius:12px; cursor:pointer;
+      transition:.18s transform ease, .18s background ease, .18s border-color ease;
+      font-weight:600; letter-spacing:.2px
+    }
+    .tab:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.28)}
+    .tab[aria-selected="true"]{
+      background:linear-gradient(180deg,#16243a,#111a2b); border-color:var(--ring); box-shadow:0 0 0 3px rgba(76,194,255,.15) inset
+    }
+    main{
+      margin-top:16px; display:grid; gap:16px
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius); box-shadow:var(--shadow); padding:22px
+    }
+    h1{margin:0 0 2px; font-size:1.25rem}
+    h2{margin:0 0 10px; font-size:1.05rem; color:#c9d7e0}
+    .grid{display:grid; gap:14px}
+    @media (min-width:720px){ .grid.cols-2{grid-template-columns:1fr 1fr} .grid.cols-3{grid-template-columns:1fr 1fr 1fr} }
+    .kv{display:flex; gap:18px; flex-wrap:wrap}
+    .chip{
+      padding:6px 10px; border-radius:999px; background:#0f1b2a; border:1px solid rgba(255,255,255,.1); font-size:.9rem
+    }
+    .list{margin:0; padding-left:18px}
+    .list li{margin:6px 0}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--text);
+      background:linear-gradient(180deg,#1b2a43,#152137); border:1px solid rgba(255,255,255,.12);
+      padding:10px 14px; border-radius:12px; font-weight:700
+    }
+    .badge{font-size:.85rem; color:var(--muted)}
+    .pill{
+      display:inline-block; padding:3px 8px; border-radius:999px; font-size:.8rem;
+      background:rgba(142,227,166,.12); border:1px solid rgba(142,227,166,.35); color:#b9f1c6
+    }
+    .placeholder{
+      aspect-ratio:16/10; border-radius:14px; border:1px dashed rgba(255,255,255,.18); display:grid; place-items:center; color:var(--muted)
+    }
+    footer{opacity:.8; text-align:center; margin:14px auto 0; font-size:.9rem}
+    /* 可讀性：大區塊間距 */
+    section{scroll-margin-top:80px}
+    /* 無障礙：焦點樣式 */
+    :focus-visible{outline:3px solid rgba(76,194,255,.5); outline-offset:2px; border-radius:10px}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="title">Adam</div>
+          <div class="muted">Snowboard Instructor · AI Lecturer</div>
+        </div>
+      </div>
+      <nav role="tablist" aria-label="網站分頁">
+        <button class="tab" role="tab" id="tab-info" aria-controls="panel-info">個人資訊</button>
+        <button class="tab" role="tab" id="tab-about" aria-controls="panel-about">自我介紹</button>
+        <button class="tab" role="tab" id="tab-exp" aria-controls="panel-exp">工作經歷</button>
+        <button class="tab" role="tab" id="tab-portfolio" aria-controls="panel-portfolio">作品集</button>
+        <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact">聯絡方式</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 個人資訊 -->
+      <section id="panel-info" class="card" role="tabpanel" aria-labelledby="tab-info" hidden>
+        <h1>個人資訊 <span class="badge">（請自行編輯）</span></h1>
+        <div class="grid cols-2">
+          <div>
+            <h2>基本資料</h2>
+            <ul class="list">
+              <li>姓名：蔡昀哲（Adam）</li>
+              <li>所在地：台灣／冬季日本</li>
+              <li>領域：AI 教學、單板滑雪</li>
+              <li>語言：中文、英文（可教學）</li>
+            </ul>
+          </div>
+          <div>
+            <h2>專長標籤</h2>
+            <div class="kv">
+              <span class="chip">Google Workspace 自動化</span>
+              <span class="chip">GAS / Apps Script</span>
+              <span class="chip">生成式 AI 教學</span>
+              <span class="chip">Snowboard Coaching</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 自我介紹 -->
+      <section id="panel-about" class="card" role="tabpanel" aria-labelledby="tab-about" hidden>
+        <h1>自我介紹</h1>
+        <p>
+          我曾在半導體產業任職九年，後因嚮往自由與教學，轉為單板滑雪教練與 AI 講師。
+          近年專注把「技術拆解」與「實務應用」帶入課程，讓學員能立即落地。
+        </p>
+        <p class="muted">
+          信念：把複雜的事變簡單，把工具變成能力。
+        </p>
+        <a class="btn" href="#portfolio">查看作品集 →</a>
+      </section>
+
+      <!-- 工作經歷 -->
+      <section id="panel-exp" class="card" role="tabpanel" aria-labelledby="tab-exp" hidden>
+        <h1>工作經歷</h1>
+        <div class="grid">
+          <div>
+            <h2>AI 講師 <span class="pill">目前</span></h2>
+            <ul class="list">
+              <li>企業與公部門數位轉型課程設計</li>
+              <li>Google Apps Script 自動化與資料看板</li>
+              <li>生成式 AI（文字／圖片／影片）工作坊</li>
+            </ul>
+          </div>
+          <div>
+            <h2>單板滑雪教練</h2>
+            <ul class="list">
+              <li>初學到進階動作分解與訓練計畫</li>
+              <li>安全風險控管與場地規劃</li>
+              <li>考照輔導與團隊帶訓</li>
+            </ul>
+          </div>
+          <div>
+            <h2>半導體設備工程（9 年）</h2>
+            <ul class="list">
+              <li>跨部門協作與專案管理</li>
+              <li>良率提升、製程優化與數據分析</li>
+              <li>帶領團隊推動持續改善</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 作品集 -->
+      <section id="panel-portfolio" class="card" role="tabpanel" aria-labelledby="tab-portfolio" hidden>
+        <h1 id="portfolio">作品集</h1>
+        <div class="grid cols-3">
+          <div class="card">
+            <h2>GAS 自動寄送天氣報告</h2>
+            <div class="placeholder">可放截圖</div>
+            <p class="muted">以 Google Apps Script 串接 Open-Meteo 並排程寄信；支援城市切換與除錯 Logger。</p>
+            <a class="btn" href="#" onclick="alert('替換為你的作品連結或 GitHub');return false;">查看細節</a>
+          </div>
+          <div class="card">
+            <h2>LINE 客服自動回覆</h2>
+            <div class="placeholder">可放截圖</div>
+            <p class="muted">整合 Make 與 LLM，實作 FAQ 與工單流程；支援關鍵字與語氣控制。</p>
+            <a class="btn" href="#" onclick="alert('替換為你的作品連結或影片');return false;">查看細節</a>
+          </div>
+          <div class="card">
+            <h2>AI 視覺內容產製</h2>
+            <div class="placeholder">可放截圖</div>
+            <p class="muted">Suno/HeyGen/Runway/Kling 等工具串聯，建立從腳本到輸出的一條龍流程。</p>
+            <a class="btn" href="#" onclick="alert('替換為你的作品連結或雲端硬碟');return false;">查看細節</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 聯絡方式 -->
+      <section id="panel-contact" class="card" role="tabpanel" aria-labelledby="tab-contact" hidden>
+        <h1>聯絡方式</h1>
+        <ul class="list">
+          <li>Email：your.name@example.com</li>
+          <li>LINE / Telegram：your-id</li>
+          <li>GitHub / 個人品牌：連結可放這裡</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>© <span id="y"></span> Adam — Built with pure HTML/CSS/JS</footer>
+  </div>
+
+  <script>
+    // 元素
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    const yearEl = document.getElementById('y');
+    yearEl.textContent = new Date().getFullYear();
+
+    // 根據 hash 顯示對應分頁（預設顯示個人資訊）
+    function showTab(id){
+      tabs.forEach(t=>{
+        const active = ('panel-' + t.id.replace('tab-','')) === id;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach(p=>{
+        p.hidden = (p.id !== id);
+      });
+    }
+    function idFromHash(){
+      const hash = (location.hash || '').replace('#','');
+      const ids = panels.map(p=>p.id);
+      return ids.includes(hash) ? hash : 'panel-info';
+    }
+
+    // 點擊切換
+    tabs.forEach(t=>{
+      t.addEventListener('click', ()=>{
+        const targetId = t.getAttribute('aria-controls');
+        history.replaceState(null,'','#'+targetId);
+        showTab(targetId);
+      });
+      // 鍵盤左右切換
+      t.addEventListener('keydown', (e)=>{
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+          e.preventDefault();
+          const i = tabs.indexOf(t);
+          const next = e.key==='ArrowRight' ? (i+1)%tabs.length : (i-1+tabs.length)%tabs.length;
+          tabs[next].focus(); tabs[next].click();
+        }
+      });
+    });
+
+    // 初次載入/返回時同步
+    window.addEventListener('hashchange', ()=>showTab(idFromHash()));
+    showTab(idFromHash());
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adam｜個人網站</title>
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#121826; --muted:#8aa0b2; --text:#e6edf3; --accent:#4cc2ff; --accent-2:#8ee3a6; --ring:#264966;
+      --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    html,body{height:100%}
+    body{
+      margin:0; background:radial-gradient(1200px 600px at 80% -10%, #122236 0%, #0b0f14 50%, #0b0f14 100%);
+      color:var(--text); font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      display:flex; align-items:start; justify-content:center; padding:28px
+    }
+    .shell{width:min(1100px,100%); position:relative}
+    header{
+      display:flex; gap:18px; align-items:center; justify-content:space-between;
+      padding:20px 22px; border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow)
+    }
+    .brand{display:flex; align-items:center; gap:14px}
+    .logo{
+      width:44px; height:44px; border-radius:12px;
+      background:conic-gradient(from 220deg at 50% 50%, #4cc2ff, #8ee3a6, #4cc2ff);
+      filter:saturate(120%); border:1px solid rgba(255,255,255,.25)
+    }
+    .title{font-weight:700; letter-spacing:.3px}
+    .muted{color:var(--muted); font-size:.95rem}
+    nav{display:flex; flex-wrap:wrap; gap:8px}
+    .tab{
+      appearance:none; border:1px solid rgba(255,255,255,.12);
+      background:#0f1624; color:var(--text);
+      padding:10px 14px; border-radius:12px; cursor:pointer;
+      transition:.18s transform ease, .18s background ease, .18s border-color ease;
+      font-weight:600; letter-spacing:.2px
+    }
+    .tab:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.28)}
+    .tab[aria-selected="true"]{
+      background:linear-gradient(180deg,#16243a,#111a2b); border-color:var(--ring); box-shadow:0 0 0 3px rgba(76,194,255,.15) inset
+    }
+    main{
+      margin-top:16px; display:grid; gap:16px
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius); box-shadow:var(--shadow); padding:22px
+    }
+    h1{margin:0 0 2px; font-size:1.25rem}
+    h2{margin:0 0 10px; font-size:1.05rem; color:#c9d7e0}
+    .grid{display:grid; gap:14px}
+    @media (min-width:720px){ .grid.cols-2{grid-template-columns:1fr 1fr} .grid.cols-3{grid-template-columns:1fr 1fr 1fr} }
+    .kv{display:flex; gap:18px; flex-wrap:wrap}
+    .chip{
+      padding:6px 10px; border-radius:999px; background:#0f1b2a; border:1px solid rgba(255,255,255,.1); font-size:.9rem
+    }
+    .list{margin:0; padding-left:18px}
+    .list li{margin:6px 0}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--text);
+      background:linear-gradient(180deg,#1b2a43,#152137); border:1px solid rgba(255,255,255,.12);
+      padding:10px 14px; border-radius:12px; font-weight:700
+    }
+    .badge{font-size:.85rem; color:var(--muted)}
+    .pill{
+      display:inline-block; padding:3px 8px; border-radius:999px; font-size:.8rem;
+      background:rgba(142,227,166,.12); border:1px solid rgba(142,227,166,.35); color:#b9f1c6
+    }
+    .placeholder{
+      aspect-ratio:16/10; border-radius:14px; border:1px dashed rgba(255,255,255,.18); display:grid; place-items:center; color:var(--muted)
+    }
+    footer{opacity:.8; text-align:center; margin:14px auto 0; font-size:.9rem}
+    /* 可讀性：大區塊間距 */
+    section{scroll-margin-top:80px}
+    /* 無障礙：焦點樣式 */
+    :focus-visible{outline:3px solid rgba(76,194,255,.5); outline-offset:2px; border-radius:10px}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="title">Adam</div>
+          <div class="muted">Snowboard Instructor · AI Lecturer</div>
+        </div>
+      </div>
+      <nav role="tablist" aria-label="網站分頁">
+        <button class="tab" role="tab" id="tab-info" aria-controls="panel-info">個人資訊</button>
+        <button class="tab" role="tab" id="tab-about" aria-controls="panel-about">自我介紹</button>
+        <button class="tab" role="tab" id="tab-exp" aria-controls="panel-exp">工作經歷</button>
+        <button class="tab" role="tab" id="tab-portfolio" aria-controls="panel-portfolio">作品集</button>
+        <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact">聯絡方式</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 個人資訊 -->
+      <section id="panel-info" class="card" role="tabpanel" aria-labelledby="tab-info" hidden>
+        <h1>個人資訊 <span class="badge">（請自行編輯）</span></h1>
+        <div class="grid cols-2">
+          <div>
+            <h2>基本資料</h2>
+            <ul class="list">
+              <li>姓名：蔡昀哲（Adam）</li>
+              <li>所在地：台灣／冬季日本</li>
+              <li>領域：AI 教學、單板滑雪</li>
+              <li>語言：中文、英文（可教學）</li>
+            </ul>
+          </div>
+          <div>
+            <h2>專長標籤</h2>
+            <div class="kv">
+              <span class="chip">Google Workspace 自動化</span>
+              <span class="chip">GAS / Apps Script</span>
+              <span class="chip">生成式 AI 教學</span>
+              <span class="chip">Snowboard Coaching</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 自我介紹 -->
+      <section id="panel-about" class="card" role="tabpanel" aria-labelledby="tab-about" hidden>
+        <h1>自我介紹</h1>
+        <p>
+          我曾在半導體產業任職九年，後因嚮往自由與教學，轉為單板滑雪教練與 AI 講師。
+          近年專注把「技術拆解」與「實務應用」帶入課程，讓學員能立即落地。
+        </p>
+        <p class="muted">
+          信念：把複雜的事變簡單，把工具變成能力。
+        </p>
+        <a class="btn" href="#portfolio">查看作品集 →</a>
+      </section>
+
+      <!-- 工作經歷 -->
+      <section id="panel-exp" class="card" role="tabpanel" aria-labelledby="tab-exp" hidden>
+        <h1>工作經歷</h1>
+        <div class="grid">
+          <div>
+            <h2>AI 講師 <span class="pill">目前</span></h2>
+            <ul class="list">
+              <li>企業與公部門數位轉型課程設計</li>
+              <li>Google Apps Script 自動化與資料看板</li>
+              <li>生成式 AI（文字／圖片／影片）工作坊</li>
+            </ul>
+          </div>
+          <div>
+            <h2>單板滑雪教練</h2>
+            <ul class="list">
+              <li>初學到進階動作分解與訓練計畫</li>
+              <li>安全風險控管與場地規劃</li>
+              <li>考照輔導與團隊帶訓</li>
+            </ul>
+          </div>
+          <div>
+            <h2>半導體設備工程（9 年）</h2>
+            <ul class="list">
+              <li>跨部門協作與專案管理</li>
+              <li>良率提升、製程優化與數據分析</li>
+              <li>帶領團隊推動持續改善</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 作品集 -->
+      <section id="panel-portfolio" class="card" role="tabpanel" aria-labelledby="tab-portfolio" hidden>
+        <h1 id="portfolio">作品集</h1>
+        <div class="grid cols-3">
+          <div class="card">
+            <h2>GAS 自動寄送天氣報告</h2>
+            <div class="placeholder">可放截圖</div>
+            <p class="muted">以 Google Apps Script 串接 Open-Meteo 並排程寄信；支援城市切換與除錯 Logger。</p>
+            <a class="btn" href="#" onclick="alert('替換為你的作品連結或 GitHub');return false;">查看細節</a>
+          </div>
+          <div class="card">
+            <h2>LINE 客服自動回覆</h2>
+            <div class="placeholder">可放截圖</div>
+            <p class="muted">整合 Make 與 LLM，實作 FAQ 與工單流程；支援關鍵字與語氣控制。</p>
+            <a class="btn" href="#" onclick="alert('替換為你的作品連結或影片');return false;">查看細節</a>
+          </div>
+          <div class="card">
+            <h2>AI 視覺內容產製</h2>
+            <div class="placeholder">可放截圖</div>
+            <p class="muted">Suno/HeyGen/Runway/Kling 等工具串聯，建立從腳本到輸出的一條龍流程。</p>
+            <a class="btn" href="#" onclick="alert('替換為你的作品連結或雲端硬碟');return false;">查看細節</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 聯絡方式 -->
+      <section id="panel-contact" class="card" role="tabpanel" aria-labelledby="tab-contact" hidden>
+        <h1>聯絡方式</h1>
+        <ul class="list">
+          <li>Email：your.name@example.com</li>
+          <li>LINE / Telegram：your-id</li>
+          <li>GitHub / 個人品牌：連結可放這裡</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>© <span id="y"></span> Adam — Built with pure HTML/CSS/JS</footer>
+  </div>
+
+  <script>
+    // 元素
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    const yearEl = document.getElementById('y');
+    yearEl.textContent = new Date().getFullYear();
+
+    // 根據 hash 顯示對應分頁（預設顯示個人資訊）
+    function showTab(id){
+      tabs.forEach(t=>{
+        const active = ('panel-' + t.id.replace('tab-','')) === id;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach(p=>{
+        p.hidden = (p.id !== id);
+      });
+    }
+    function idFromHash(){
+      const hash = (location.hash || '').replace('#','');
+      const ids = panels.map(p=>p.id);
+      return ids.includes(hash) ? hash : 'panel-info';
+    }
+
+    // 點擊切換
+    tabs.forEach(t=>{
+      t.addEventListener('click', ()=>{
+        const targetId = t.getAttribute('aria-controls');
+        history.replaceState(null,'','#'+targetId);
+        showTab(targetId);
+      });
+      // 鍵盤左右切換
+      t.addEventListener('keydown', (e)=>{
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+          e.preventDefault();
+          const i = tabs.indexOf(t);
+          const next = e.key==='ArrowRight' ? (i+1)%tabs.length : (i-1+tabs.length)%tabs.length;
+          tabs[next].focus(); tabs[next].click();
+        }
+      });
+    });
+
+    // 初次載入/返回時同步
+    window.addEventListener('hashchange', ()=>showTab(idFromHash()));
+    showTab(idFromHash());
+  </script>
+</body>
+</html>
